@@ -512,7 +512,7 @@ export interface RichBlockExpandableBlockQuotation {
 	/** Type of the block, always “expandable_blockquote” */
 	type: 'expandable_blockquote';
 	/** Content of the block */
-	text: RichText;
+	blocks: RichBlock[];
 	/** Credit of the block */
 	credit?: RichText;
 }
@@ -797,7 +797,7 @@ export interface InputRichBlockExpandableBlockQuotation {
 	/** Type of the block, always “expandable_blockquote” */
 	type: 'expandable_blockquote';
 	/** Content of the block */
-	text: RichText;
+	blocks: InputRichBlock[];
 	/** Credit of the block */
 	credit?: RichText;
 }

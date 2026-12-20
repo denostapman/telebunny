@@ -71,7 +71,7 @@ export class BotApi {
 		return this.call('getWebhookInfo');
 	}
 
-	/** A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object. */
+	/** A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object. */
 	getMe() {
 		return this.call('getMe');
 	}
@@ -1223,6 +1223,11 @@ export class BotApi {
 	/** Use this method to get the current list of the bot's commands for the given scope and user language. Returns an Array of BotCommand objects. If commands aren't set, an empty list is returned. */
 	getMyCommands(options?: ParamsOf<'getMyCommands'>) {
 		return this.call('getMyCommands', options);
+	}
+
+	/** Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success. */
+	setMySettings(options?: ParamsOf<'setMySettings'>) {
+		return this.call('setMySettings', options);
 	}
 
 	/** Use this method to change the bot's name. Returns True on success. */

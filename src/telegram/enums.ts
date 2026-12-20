@@ -246,3 +246,10 @@ export const PassportElementErrorSource = {
 export type PassportElementErrorSource = ValueOf<
 	typeof PassportElementErrorSource
 >;
+
+export const CallbackQueryMode = {
+	Default: 'default',
+	Auto: 'auto',
+	Inline: 'inline',
+} as const;
+export type CallbackQueryMode = ValueOf<typeof CallbackQueryMode>;

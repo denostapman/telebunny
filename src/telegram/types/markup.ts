@@ -195,15 +195,15 @@ export interface CopyTextButton {
 /** This object represents a disabled button which does nothing. Currently holds no information. */
 export type DisabledButton = EmptyObject;
 
-/** This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot (in inline mode), the field inlineMessageId will be present. Exactly one of the fields data or gameShortName will be present. */
+/** This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message or inlineMessageId will be present, depending on the callbackQueryMode set with setMySettings. If the button was attached to a message sent via the bot (in inline mode), the field inlineMessageId will be present. Exactly one of the fields data or gameShortName will be present. */
 export interface CallbackQuery {
 	/** Unique identifier for this query */
 	id: string;
 	/** Sender */
 	from: User;
-	/** Message sent by the bot with the callback button that originated the query */
+	/** Message sent by the bot with the callback button that originated the query. Can be replaced with inlineMessageId depending on the callbackQueryMode set with setMySettings. */
 	message?: MaybeInaccessibleMessage;
-	/** Identifier of the message sent via the bot in inline mode, that originated the query */
+	/** Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the callbackQueryMode set with setMySettings. */
 	inlineMessageId?: string;
 	/** Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in games. */
 	chatInstance: string;

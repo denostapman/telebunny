@@ -774,7 +774,7 @@ export interface ChatShared {
 	photo?: PhotoSize[];
 }
 
-/** This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess. */
+/** This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, accepting an explicit request from a Web App sent by the method requestWriteAccess, or being invited to the private chat with the bot by its owner. */
 export interface WriteAccessAllowed {
 	/** True, if the access was granted after the user accepted an explicit request from a Web App sent by the method requestWriteAccess */
 	fromRequest?: boolean;
@@ -782,6 +782,8 @@ export interface WriteAccessAllowed {
 	webAppName?: string;
 	/** True, if the access was granted when the bot was added to the attachment or side menu */
 	fromAttachmentMenu?: boolean;
+	/** Owner of the bot, if the access was granted after the owner invited the user to the private chat with the bot. The owner can invite up to 10 users at once using the link `https://t.me/botinvite/<bot_username>`. */
+	inviter?: User;
 }
 
 /** This object represents a service message about a video chat scheduled in the chat. */

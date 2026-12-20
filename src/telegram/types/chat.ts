@@ -32,26 +32,6 @@ export interface User {
 	isPremium?: true;
 	/** True, if this user added the bot to the attachment menu */
 	addedToAttachmentMenu?: true;
-	/** True, if the bot can be invited to groups. Returned only in getMe. */
-	canJoinGroups?: boolean;
-	/** True, if privacy mode is disabled for the bot. Returned only in getMe. */
-	canReadAllGroupMessages?: boolean;
-	/** True, if the bot supports guest queries from chats it is not a member of. Returned only in getMe. */
-	supportsGuestQueries?: boolean;
-	/** True, if the bot supports inline queries. Returned only in getMe. */
-	supportsInlineQueries?: boolean;
-	/** True, if the bot can be connected to a user account to manage it. Returned only in getMe. */
-	canConnectToBusiness?: boolean;
-	/** True, if the bot has a main Web App. Returned only in getMe. */
-	hasMainWebApp?: boolean;
-	/** True, if the bot has forum topic mode enabled in private chats. Returned only in getMe. */
-	hasTopicsEnabled?: boolean;
-	/** True, if the bot allows users to create and delete topics in private chats. Returned only in getMe. */
-	allowsUsersToCreateTopics?: boolean;
-	/** True, if other bots can be created to be controlled by the bot. Returned only in getMe. */
-	canManageBots?: boolean;
-	/** True, if the bot supports join request queries and can be assigned to process them. Returned only in getMe. */
-	supportsJoinRequestQueries?: boolean;
 }
 
 /** This object represents a chat. */

@@ -5,6 +5,7 @@ import { TelegramError, TeleBunnyError } from '../src/errors.ts';
 import { InputFile } from '../src/client/input-file.ts';
 import { TeleBunny } from '../src/telebunny.ts';
 import {
+	CallbackQueryMode,
 	InputMediaType,
 	ParseMode,
 	UpdateType,
@@ -93,10 +94,20 @@ describe('API calls', () => {
 
 	it('calls methods without parameters', async () => {
 		const { bot } = await setup(() =>
-			ok({ id: 1, is_bot: true, first_name: 'Bunny' }),
+			ok({
+				id: 1,
+				is_bot: true,
+				first_name: 'Bunny',
+				active_usernames: ['bunny_bot'],
+				has_topic_sidebar: true,
+			}),
 		);
 
-		assert.equal((await bot.getMe()).firstName, 'Bunny');
+		const me = await bot.getMe();
+
+		assert.equal(me.firstName, 'Bunny');
+		assert.deepEqual(me.activeUsernames, ['bunny_bot']);
+		assert.equal(me.hasTopicSidebar, true);
 	});
 
 	it('fetches updates manually with getUpdates', async () => {
@@ -270,6 +281,22 @@ describe('API calls', () => {
 				],
 			],
 		);
+	});
+
+	it('changes bot settings with setMySettings', async () => {
+		const { bot, telegram } = await setup(() => ok(true));
+
+		await bot.setMySettings({
+			hasTopicSidebar: true,
+			inlineFeedbackShareDenominator: 10,
+			callbackQueryMode: CallbackQueryMode.Auto,
+		});
+
+		assert.deepEqual(telegram.requests[0].params, {
+			has_topic_sidebar: true,
+			inline_feedback_share_denominator: 10,
+			callback_query_mode: 'auto',
+		});
 	});
 });
 

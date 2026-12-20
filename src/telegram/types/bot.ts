@@ -10,6 +10,46 @@ export interface BotAccessSettings {
 	addedUsers?: User[];
 }
 
+/** This object contains full information about the bot. */
+export interface BotFullInfo {
+	/** Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. */
+	id: number;
+	/** Always True */
+	isBot: true;
+	/** Bot's first name */
+	firstName: string;
+	/** Bot's username */
+	username?: string;
+	/** The list of all active usernames of the bot, if non-empty */
+	activeUsernames?: string[];
+	/** True, if the bot can be added to groups */
+	canJoinGroups: boolean;
+	/** True, if privacy mode is disabled for the bot */
+	canReadAllGroupMessages: boolean;
+	/** True, if the bot supports guest queries from chats it is not a member of */
+	supportsGuestQueries: boolean;
+	/** True, if the bot supports inline queries */
+	supportsInlineQueries: boolean;
+	/** Placeholder shown in the input field after the bot's username in inline mode; omitted if the default placeholder is used */
+	inlineQueryPlaceholder?: string;
+	/** True, if the bot requests the user's location with every inline query */
+	needsInlineQueryLocation: boolean;
+	/** True, if the bot can be connected to a user account to manage it */
+	canConnectToBusiness: boolean;
+	/** True, if the bot has a main Web App */
+	hasMainWebApp: boolean;
+	/** True, if the bot has forum topic mode enabled in private chats */
+	hasTopicsEnabled: boolean;
+	/** True, if the bot allows users to create and delete topics in private chats */
+	allowsUsersToCreateTopics: boolean;
+	/** True, if topics in private chats with the bot are shown in a sidebar */
+	hasTopicSidebar: boolean;
+	/** True, if other bots can be created to be controlled by the bot */
+	canManageBots: boolean;
+	/** True, if the bot supports join request queries and can be assigned to process them */
+	supportsJoinRequestQueries: boolean;
+}
+
 /** This object represents a bot command. */
 export interface BotCommand {
 	/** Text of the command; 1-32 characters. Can contain only lowercase English letters, digits and underscores. */

@@ -4,7 +4,7 @@
 
 Lightweight zero-dependency module for [Telegram Bot API](https://core.telegram.org/bots/api) on Node.js, Bun and Deno.
 
-[![Bot API Version](https://img.shields.io/badge/Bot%20API-v10.4-00aced.svg?logo=telegram)](https://core.telegram.org/bots/api#recent-changes)
+[![Bot API Version](https://img.shields.io/badge/Bot%20API-v10.5-00aced.svg?logo=telegram)](https://core.telegram.org/bots/api#recent-changes)
 [![Node Version](https://img.shields.io/badge/Node-v22.0.0+-brightgreen.svg)](https://nodejs.org/)
 [![Bun Version](https://img.shields.io/badge/Bun-v1.2.11+-f9f1e1.svg)](https://bun.com/)
 [![Deno Version](https://img.shields.io/badge/Deno-v2.8.0+-black.svg)](https://deno.com/)
